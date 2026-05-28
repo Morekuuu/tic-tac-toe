@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kółko i Krzyż - Multiplayer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1> Kółko i Krzyż - Multiplayer</h1>
+        
+        <!-- Screen: Menu główne -->
+        <div id="mainMenu" class="screen active">
+            <div class="menu-content">
+                <h2>Witaj w grze Kółko i Krzyż!</h2>
+                <p>Zagraj z graczem z innego komputera</p>
+                
+                <div class="form-group">
+                    <input type="text" id="playerName" placeholder="Wpisz swoją nazwę" maxlength="20">
+                </div>
+                
+                <button onclick="createGame()" class="btn btn-primary">Utwórz nową grę</button>
+                <button onclick="showJoinScreen()" class="btn btn-secondary">Dołącz do gry</button>
+            </div>
+        </div>
+
+        <!-- Screen: Dołączanie do gry -->
+        <div id="joinMenu" class="screen">
+            <div class="menu-content">
+                <h2>Dołącz do gry</h2>
+                
+                <div class="form-group">
+                    <input type="text" id="gameIdInput" placeholder="Wpisz ID gry">
+                </div>
+                
+                <button onclick="joinGame()" class="btn btn-primary">Dołącz</button>
+                <button onclick="showMainMenu()" class="btn btn-secondary">Wróć</button>
+            </div>
+        </div>
+
+        <!-- Screen: Oczekiwanie na gracza -->
+        <div id="waitingScreen" class="screen">
+            <div class="menu-content">
+                <h2>Oczekiwanie na gracza...</h2>
+                <p>Poproś przyjaciel aby dołączył do gry używając kodu:</p>
+                <div class="game-id-display" onclick="copyToClipboard(this)">
+                    <strong id="displayGameId"></strong>
+                    <span class="copy-hint">Kliknij aby skopiować</span>
+                </div>
+                
+                <div id="playersList">
+                    <p id="playerX">Gracz X: <span id="playerXName">Czeka...</span></p>
+                    <p id="playerO">Gracz O: <span id="playerOName">Czeka...</span></p>
+                </div>
+                
+                <button onclick="goToMainMenu()" class="btn btn-secondary">Anuluj</button>
+            </div>
+        </div>
+
+        <!-- Screen: Gra -->
+        <div id="gameScreen" class="screen">
+            <div class="game-info">
+                <div class="player-info">
+                    <span id="playerXDisplay">Gracz X</span>
+                    <span id="currentPlayerX">O</span>
+                </div>
+                <div class="game-status">
+                    <span id="statusText">Gra w toku...</span>
+                </div>
+                <div class="player-info">
+                    <span id="playerODisplay">Gracz O</span>
+                    <span id="currentPlayerO">O</span>
+                </div>
+            </div>
+
+            <div class="board">
+                <div class="cell" data-index="0" onclick="makeMove(0)"></div>
+                <div class="cell" data-index="1" onclick="makeMove(1)"></div>
+                <div class="cell" data-index="2" onclick="makeMove(2)"></div>
+                <div class="cell" data-index="3" onclick="makeMove(3)"></div>
+                <div class="cell" data-index="4" onclick="makeMove(4)"></div>
+                <div class="cell" data-index="5" onclick="makeMove(5)"></div>
+                <div class="cell" data-index="6" onclick="makeMove(6)"></div>
+                <div class="cell" data-index="7" onclick="makeMove(7)"></div>
+                <div class="cell" data-index="8" onclick="makeMove(8)"></div>
+            </div>
+
+            <div id="gameButtons" class="game-buttons">
+                <button id="restartBtn" onclick="restartGame()" class="btn btn-primary" style="display:none;">Zagraj ponownie</button>
+                <button onclick="goToMainMenu()" class="btn btn-secondary">Menu główne</button>
+            </div>
+        </div>
+
+        <!-- Screen: Wynik -->
+        <div id="resultScreen" class="screen">
+            <div class="result-content">
+                <h2 id="resultTitle"></h2>
+                <p id="resultMessage"></p>
+                <button onclick="restartGame()" class="btn btn-primary">Zagraj ponownie</button>
+                <button onclick="goToMainMenu()" class="btn btn-secondary">Menu główne</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
