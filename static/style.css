@@ -1,19 +1,17 @@
-* {
+﻿* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #288483 0%, #1a5453 100%);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
 }
-
 .container {
     background: white;
     border-radius: 20px;
@@ -23,35 +21,29 @@ body {
     padding: 40px;
     position: relative;
 }
-
 h1 {
     text-align: center;
     color: #333;
     margin-bottom: 30px;
     font-size: 32px;
 }
-
 h2 {
     text-align: center;
-    color: #667eea;
+    color: #288483;
     margin-bottom: 15px;
 }
-
 p {
     text-align: center;
     color: #666;
     margin-bottom: 20px;
 }
-
 .screen {
     display: none;
     animation: fadeIn 0.3s ease-in;
 }
-
 .screen.active {
     display: block;
 }
-
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -62,18 +54,15 @@ p {
         transform: translateY(0);
     }
 }
-
 .menu-content {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
-
 .form-group {
     display: flex;
     gap: 10px;
 }
-
 input[type="text"] {
     flex: 1;
     padding: 12px 15px;
@@ -82,13 +71,11 @@ input[type="text"] {
     font-size: 16px;
     transition: border-color 0.3s;
 }
-
 input[type="text"]:focus {
     outline: none;
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: #288483;
+    box-shadow: 0 0 0 3px rgba(40, 132, 131, 0.1);
 }
-
 button {
     padding: 12px 24px;
     border: none;
@@ -98,40 +85,33 @@ button {
     cursor: pointer;
     transition: all 0.3s;
 }
-
 .btn {
     width: 100%;
 }
-
 .btn-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #288483 0%, #1a5453 100%);
     color: white;
     margin-bottom: 10px;
 }
-
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    box-shadow: 0 10px 20px rgba(40, 132, 131, 0.3);
 }
-
 .btn-primary:active {
     transform: translateY(0);
 }
-
 .btn-secondary {
     background: #f0f0f0;
     color: #333;
     margin-bottom: 10px;
 }
-
 .btn-secondary:hover {
     background: #e0e0e0;
     transform: translateY(-2px);
 }
-
 .game-id-display {
     background: #f5f5f5;
-    border: 2px dashed #667eea;
+    border: 2px dashed #288483;
     border-radius: 8px;
     padding: 20px;
     text-align: center;
@@ -142,12 +122,10 @@ button {
     letter-spacing: 2px;
     position: relative;
 }
-
 .game-id-display:hover {
     background: #ebebeb;
-    border-color: #764ba2;
+    border-color: #1a5453;
 }
-
 .copy-hint {
     display: block;
     font-size: 12px;
@@ -155,7 +133,6 @@ button {
     margin-top: 5px;
     font-weight: normal;
 }
-
 .player-info {
     display: flex;
     justify-content: space-between;
@@ -165,19 +142,16 @@ button {
     border-radius: 8px;
     margin: 5px 0;
 }
-
 .player-info span:last-child {
     font-weight: 600;
-    color: #667eea;
+    color: #288483;
 }
-
 .game-info {
     margin-bottom: 20px;
     padding: 15px;
     background: #f5f5f5;
     border-radius: 8px;
 }
-
 .game-status {
     text-align: center;
     font-size: 18px;
@@ -185,17 +159,15 @@ button {
     color: #333;
     margin: 10px 0;
 }
-
 .board {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     margin: 30px 0;
-    background: #667eea;
+    background: #288483;
     padding: 10px;
     border-radius: 8px;
 }
-
 .cell {
     aspect-ratio: 1;
     background: white;
@@ -210,50 +182,40 @@ button {
     transition: all 0.2s;
     min-height: 80px;
 }
-
 .cell:hover {
     background: #f9f9f9;
     transform: scale(1.05);
 }
-
 .cell:active {
     transform: scale(0.95);
 }
-
 .cell.x {
-    color: #667eea;
+    color: #288483;
 }
-
 .cell.o {
-    color: #764ba2;
+    color: #ff6b6b;
 }
-
 .game-buttons {
     display: flex;
     gap: 10px;
     margin-top: 20px;
 }
-
 .game-buttons button {
     flex: 1;
 }
-
 .result-content {
     text-align: center;
 }
-
 #resultTitle {
     font-size: 28px;
     margin-bottom: 15px;
-    color: #667eea;
+    color: #288483;
 }
-
 #resultMessage {
     font-size: 18px;
     margin-bottom: 30px;
     color: #666;
 }
-
 .toast {
     position: fixed;
     bottom: 20px;
@@ -268,61 +230,72 @@ button {
     transition: all 0.3s;
     pointer-events: none;
 }
-
 .toast.show {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
 }
-
 #playersList {
     background: #f9f9f9;
     padding: 15px;
     border-radius: 8px;
     margin: 15px 0;
 }
-
 #playersList p {
     margin: 8px 0;
     text-align: left;
     color: #333;
 }
-
 #playersList span {
     font-weight: 600;
-    color: #667eea;
+    color: #288483;
 }
-
 .mode-selector {
-     text-align: center;
-     margin: 20px 0;
- }
-
- .mode-selector .btn {
-     margin-bottom: 15px;
- }
-
- .local-game-info {
-     background: #fffbea;
-     border: 2px solid #ffd700;
-     border-radius: 8px;
-     padding: 15px;
-     margin-bottom: 20px;
-     text-align: center;
-     font-weight: 600;
-     color: #ff6b6b;
- }
-
- @media (max-width: 600px) {
-     .container {
-         padding: 20px;
-     }
-
-     h1 {
-         font-size: 24px;
-     }
-
-     .cell {
-         min-height: 60px;
-         font-size: 36px;
-     }
- }
+    text-align: center;
+    margin: 20px 0;
+}
+.mode-selector .btn {
+    margin-bottom: 15px;
+}
+.local-game-info {
+    background: #fffbea;
+    border: 2px solid #ffd700;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+    color: #ff6b6b;
+}
+.logo {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    display: block;
+    animation: slideDown 0.5s ease-out;
+}
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+    h1 {
+        font-size: 24px;
+    }
+    .cell {
+        min-height: 60px;
+        font-size: 36px;
+    }
+    .logo {
+        width: 80px;
+        height: 80px;
+    }
+}

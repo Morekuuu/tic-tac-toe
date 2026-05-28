@@ -1,7 +1,8 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, send_file
 from flask_socketio import SocketIO, emit, join_room, leave_room
 import uuid
 from datetime import datetime
+import os
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'your-secret-key-change-in-production'
@@ -77,6 +78,14 @@ def get_game(game_id):
         game = games[game_id]
         return jsonify(game.get_state())
     return jsonify({'error': 'Game not found'}), 404
+
+@app.route('/logo.png')
+def serve_logo_png():
+    return send_file(os.path.join(app.root_path, 'logo.png'), mimetype='image/png')
+
+@app.route('/logo.ico')
+def serve_logo_ico():
+    return send_file(os.path.join(app.root_path, 'logo.ico'), mimetype='image/x-icon')
 
 @socketio.on('connect')
 def handle_connect():

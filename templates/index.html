@@ -3,17 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kółko i Krzyż - Multiplayer</title>
+    <title>tic-tac-toe</title>
+    <link rel="icon" type="image/x-icon" href="/logo.ico">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <div class="container">
-        <h1> Kółko i Krzyż - Multiplayer</h1>
-        
+        <h1>Tic-Tac-Toe </h1>
+
         <!-- Screen: Menu główne -->
          <div id="mainMenu" class="screen active">
              <div class="menu-content">
-                 <h2>Witaj w grze Kółko i Krzyż!</h2>
+                 <img src="/logo.png" alt="Logo" class="logo">
+                 <h2>Witaj w grze Tic-Tac-Toe! <br> popełnione przez Attolab</h2>
+
                  <p>Wybierz tryb gry</p>
 
                  <button onclick="showModeSelection()" class="btn btn-primary">Graj online</button>
@@ -41,11 +44,11 @@
          <div id="joinMenu" class="screen">
              <div class="menu-content">
                  <h2>Dołącz do gry</h2>
-
+                 
                  <div class="form-group">
                      <input type="text" id="gameIdInput" placeholder="Wpisz ID gry">
                  </div>
-
+                 
                  <button onclick="joinGame()" class="btn btn-primary">Dołącz</button>
                  <button onclick="showModeSelection()" class="btn btn-secondary">Wróć</button>
              </div>
@@ -56,14 +59,14 @@
              <div class="menu-content">
                  <h2>Gra na tym komputerze</h2>
                  <p>Podaj imiona obydwu graczy</p>
-
+                 
                  <div class="form-group">
                      <input type="text" id="playerX" placeholder="Gracz X" maxlength="20">
                  </div>
                  <div class="form-group">
                      <input type="text" id="playerO" placeholder="Gracz O" maxlength="20">
                  </div>
-
+                 
                  <button onclick="beginLocalGame()" class="btn btn-primary">Rozpocznij grę</button>
                  <button onclick="showMainMenu()" class="btn btn-secondary">Wróć</button>
              </div>
