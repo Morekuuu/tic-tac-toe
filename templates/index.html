@@ -11,33 +11,63 @@
         <h1> Kółko i Krzyż - Multiplayer</h1>
         
         <!-- Screen: Menu główne -->
-        <div id="mainMenu" class="screen active">
-            <div class="menu-content">
-                <h2>Witaj w grze Kółko i Krzyż!</h2>
-                <p>Zagraj z graczem z innego komputera</p>
-                
-                <div class="form-group">
-                    <input type="text" id="playerName" placeholder="Wpisz swoją nazwę" maxlength="20">
-                </div>
-                
-                <button onclick="createGame()" class="btn btn-primary">Utwórz nową grę</button>
-                <button onclick="showJoinScreen()" class="btn btn-secondary">Dołącz do gry</button>
-            </div>
-        </div>
+         <div id="mainMenu" class="screen active">
+             <div class="menu-content">
+                 <h2>Witaj w grze Kółko i Krzyż!</h2>
+                 <p>Wybierz tryb gry</p>
+
+                 <button onclick="showModeSelection()" class="btn btn-primary">Graj online</button>
+                 <button onclick="startLocalGame()" class="btn btn-secondary">Graj na tym komputerze</button>
+             </div>
+         </div>
+
+         <!-- Screen: Wybór trybu gry online -->
+         <div id="modeSelectionScreen" class="screen">
+             <div class="menu-content">
+                 <h2>Gra online</h2>
+                 <p>Zagraj z graczem z innego komputera</p>
+
+                 <div class="form-group">
+                     <input type="text" id="playerName" placeholder="Wpisz swoją nazwę" maxlength="20">
+                 </div>
+
+                 <button onclick="createGame()" class="btn btn-primary">Utwórz nową grę</button>
+                 <button onclick="showJoinScreen()" class="btn btn-secondary">Dołącz do gry</button>
+                 <button onclick="showMainMenu()" class="btn btn-secondary">Wróć</button>
+             </div>
+         </div>
 
         <!-- Screen: Dołączanie do gry -->
-        <div id="joinMenu" class="screen">
-            <div class="menu-content">
-                <h2>Dołącz do gry</h2>
-                
-                <div class="form-group">
-                    <input type="text" id="gameIdInput" placeholder="Wpisz ID gry">
-                </div>
-                
-                <button onclick="joinGame()" class="btn btn-primary">Dołącz</button>
-                <button onclick="showMainMenu()" class="btn btn-secondary">Wróć</button>
-            </div>
-        </div>
+         <div id="joinMenu" class="screen">
+             <div class="menu-content">
+                 <h2>Dołącz do gry</h2>
+
+                 <div class="form-group">
+                     <input type="text" id="gameIdInput" placeholder="Wpisz ID gry">
+                 </div>
+
+                 <button onclick="joinGame()" class="btn btn-primary">Dołącz</button>
+                 <button onclick="showModeSelection()" class="btn btn-secondary">Wróć</button>
+             </div>
+         </div>
+
+         <!-- Screen: Gra lokalna -->
+         <div id="localGameSetup" class="screen">
+             <div class="menu-content">
+                 <h2>Gra na tym komputerze</h2>
+                 <p>Podaj imiona obydwu graczy</p>
+
+                 <div class="form-group">
+                     <input type="text" id="playerX" placeholder="Gracz X" maxlength="20">
+                 </div>
+                 <div class="form-group">
+                     <input type="text" id="playerO" placeholder="Gracz O" maxlength="20">
+                 </div>
+
+                 <button onclick="beginLocalGame()" class="btn btn-primary">Rozpocznij grę</button>
+                 <button onclick="showMainMenu()" class="btn btn-secondary">Wróć</button>
+             </div>
+         </div>
 
         <!-- Screen: Oczekiwanie na gracza -->
         <div id="waitingScreen" class="screen">
